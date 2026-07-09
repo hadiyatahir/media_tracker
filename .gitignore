@@ -1,0 +1,25 @@
+# Node modules
+node_modules/
+
+# Environment variables
+.env
+
+# Build folders
+dist/
+build/
+
+# Logs
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Cursor/VSCode settings (optional)
+.vscode/
+
+# Coverage
+coverage/
+
+# Prisma generated files (if needed)
+generated/

@@ -1,0 +1,1 @@
+A full stack media tracker built with nestjs and react
