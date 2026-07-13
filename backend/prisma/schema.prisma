@@ -1,0 +1,49 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  media     Media[]
+}
+
+model Media {
+  id        String      @id @default(uuid())
+  title     String
+  type      MediaType
+  creator   String
+  genre     String
+  status    MediaStatus
+  rating    Int?
+  notes     String?     @db.Text
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  userId    String?
+  guestId   String?
+  user      User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([guestId])
+}
+
+enum MediaType {
+  BOOK
+  MOVIE
+}
+
+enum MediaStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+}
